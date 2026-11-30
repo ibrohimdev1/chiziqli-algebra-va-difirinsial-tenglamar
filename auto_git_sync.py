@@ -29,11 +29,11 @@ def run_cmd(cmd):
         return 1, "", str(e)
 
 def auto_sync_loop(interval_seconds=6):
-    print("=" * 65)
-    print("  GIT AVTOMATIK SINXRONIZATSIYA (AUTO-SYNC) ISHGA TUSHDI")
-    print("  Papkadagi har qanday o'zgarish avtomatik GitHub'ga yuklanadi.")
-    print("  Repository: https://github.com/ibrohimdev1/chiziqli-algebra-va-difirinsial-tenglamar")
-    print("=" * 65)
+    log("=" * 65)
+    log("  GIT AVTOMATIK SINXRONIZATSIYA (AUTO-SYNC) ISHGA TUSHDI")
+    log("  Papkadagi har qanday o'zgarish avtomatik GitHub'ga yuklanadi.")
+    log("  Repository: https://github.com/ibrohimdev1/chiziqli-algebra-va-difirinsial-tenglamar")
+    log("=" * 65)
 
     last_sync_time = None
 
@@ -44,14 +44,14 @@ def auto_sync_loop(interval_seconds=6):
             
             if code == 0 and status_out:
                 now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                print(f"\n[{now_str}] Yangi o'zgarishlar aniqlandi:")
+                log(f"\n[{now_str}] Yangi o'zgarishlar aniqlandi:")
                 
                 # Qaysi fayllar o'zgarganini ko'rsatamiz
                 changed_lines = [line.strip() for line in status_out.splitlines() if line.strip()]
                 for l in changed_lines[:5]:
-                    print(f"  -> {l}")
+                    log(f"  -> {l}")
                 if len(changed_lines) > 5:
-                    print(f"  -> ... va yana {len(changed_lines) - 5} ta fayl")
+                    log(f"  -> ... va yana {len(changed_lines) - 5} ta fayl")
 
                 # Kichik pauza (fayl to'liq saqlanib ulgurishi uchun debounce)
                 time.sleep(2)
@@ -69,23 +69,23 @@ def auto_sync_loop(interval_seconds=6):
                 c_code, c_out, _ = run_cmd(f'git commit -m "{commit_msg}"')
 
                 if c_code == 0:
-                    print(f"[{now_str}] Commit yaratildi: '{commit_msg}'")
+                    log(f"[{now_str}] Commit yaratildi: '{commit_msg}'")
                     
                     # 4. git push origin main
-                    print(f"[{now_str}] GitHub ga yuklanmoqda (push)...")
+                    log(f"[{now_str}] GitHub ga yuklanmoqda (push)...")
                     p_code, p_out, p_err = run_cmd("git push origin main")
                     
                     if p_code == 0:
-                        print(f"[{now_str}] [MUVAFFAQIYATLI] GitHub ga avtomatik yuklandi! ✅")
+                        log(f"[{now_str}] [MUVAFFAQIYATLI] GitHub ga avtomatik yuklandi! ✅")
                         last_sync_time = now_str
                     else:
-                        print(f"[{now_str}] [OGOHLANTIRISH] Push qilishda xatolik: {p_err}. Keyingi siklda qayta uriniladi.")
+                        log(f"[{now_str}] [OGOHLANTIRISH] Push qilishda xatolik: {p_err}. Keyingi siklda qayta uriniladi.")
                 else:
                     # O'zgarish yo'q deb topildi
                     pass
 
         except Exception as e:
-            print(f"[Xatolik]: {e}")
+            log(f"[Xatolik]: {e}")
 
         # Belgilangan intervalda tekshirib turadi
         time.sleep(interval_seconds)
