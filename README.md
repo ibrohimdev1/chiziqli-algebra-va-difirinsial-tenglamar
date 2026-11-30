@@ -1,104 +1,53 @@
-# ⚡ ImageBrake — SVD Image Compression
+# 🎓 Tashkent International University (TIU)
+## Chiziqli Algebra va Differensial Tenglamalar (MATH201)
+### Mustaqil Ta'lim — PBL Loyihalar To'plami (Project-Based Learning)
 
-> **Tashkent International University (TIU)**  
-> **Fan:** Chiziqli algebra va differensial tenglamalar (MATH201)  
-> **Loyiha turi:** Mustaqil ta'lim (PBL 1-Loyiha — Project-Based Learning)  
-> **Mavzu:** Ma'lumotlarni qisish (Image Compression) va Matritsalar: SVD yoyilma orqali tasvir hajmini qisqartirish dasturiy ta'minoti
-
----
-
-## 📌 Loyiha Haqida
-
-Ushbu loyiha chiziqli algebraning eng qudratli algoritmlaridan biri bo'lgan **SVD (Singular Value Decomposition — Singulyar Qiymatlar Yoyilmasi)** yordamida raqamli tasvirlarning hajmini sifatini saqlagan holda keskin qisqartirishga bag'ishlangan.
-
-Dastur mashhur **HandBrake** video kompressori falsafasi asosida yaratilgan bo'lib, fotosuratlarni matritsaviy tahlil orqali siqadi va natijani real vaqt rejimida ko'rsatadi.
+Ushbu repository TIU axborot texnologiyalari yo'nalishlari talabalari uchun chiziqli algebraning amaliy tatbiqlariga bag'ishlangan **2 ta to'liq dasturiy loyiha**ni o'z ichiga oladi:
 
 ---
 
-## 🧮 Matematik Asos (SVD & Eckart-Young Teoremasi)
+## 📚 Loyihalar Mundarijasi
 
-Ixtiyoriy $m \times n$ o'lchamli tasvir matritsasi $A$ quyidagi ko'rinishda 3 ta matritsaga ajratiladi:
-
-$$A = U \Sigma V^T$$
-
-* **$U$ ($m \times m$):** Chap singulyar vektorlar ortogonal matritsasi.
-* **$\Sigma$ ($m \times n$):** Bosh diagonalida kamayuvchi singulyar qiymatlar joylashgan diagonal matritsa: $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r > 0$.
-* **$V^T$ ($n \times n$):** O'ng singulyar vektorlar transponirlangan ortogonal matritsasi.
-
-### Rank-$k$ yaqinlashuvi:
-Tasvirni siqish uchun faqat dastlabki eng katta $k$ ta singulyar qiymat saqlanadi ($k \ll \min(m, n)$):
-
-$$A_k = \sum_{i=1}^k \sigma_i u_i v_i^T = U_k \Sigma_k V_k^T$$
-
-### Xotira tejamkorligi hisobi:
-* **Asl tasvir sonlari:** $m \times n$
-* **SVD rank-$k$ sonlari:** $k \times (m + n + 1)$
-* **Tejamkorlik:** $\left(1 - \frac{k(m + n + 1)}{m \cdot n}\right) \times 100\%$
+| № | Loyiha Nomi | Asosiy Matematik Mavzu | Papkasi / Havolasi | Port |
+|:---:|---|---|:---:|:---:|
+| **1** | **ImageBrake: SVD orqali tasvirlarni siqish** | Singulyar Qiymatlar Yoyilmasi (SVD), Rank-$k$ yaqinlashuvi, Frobenius normasi | *Asosiy jildda* | `5000` |
+| **2** | **Google PageRank: Veb-saytlarni reytinglash** | Xos sonlar va Xos vektorlar (Eigenvalues/vectors), Perron-Frobenius teoremasi, Markov zanjiri | [`loyiha_2_pagerank/`](loyiha_2_pagerank/) | `501` |
 
 ---
 
-## 📊 O'tkazilgan Sinov Natijalari ($400 \times 300$ px RGB tasvir)
+## 🌟 1-Loyiha: SVD Image Compression (ImageBrake)
 
-| Rank ($k$) | Saqlangan sonlar | Xotira tejamkorligi | Saqlangan energiya | PSNR (dB) | Sifat darajasi |
-|:---:|:---:|:---:|:---:|:---:|:---:|
-| **$k = 5$** | 10,515 | **97.1 %** | 98.18 % | 22.51 dB | Past (Eskiz) |
-| **$k = 15$** | 31,545 | **91.2 %** | 99.20 % | 26.12 dB | O'rtacha |
-| **$k = 30$** | 63,090 | **82.5 %** | 99.67 % | 29.97 dB | Yaxshi (Tavsiya) |
-| **$k = 60$** | 126,180 | **65.0 %** | 99.90 % | **35.13 dB** | **A'lo (Farq deyarli sezilmaydi)** |
-| **$k = 100$** | 210,300 | **41.6 %** | 99.97 % | 40.40 dB | Mukammal |
+Raqamli tasvirlarning hajmini sifatni saqlagan holda keskin qisqartirish dasturi (HandBrake falsafasi asosida).
 
----
-
-## 👥 Jamoa Rollari (5 Talaba — PBL Standarti)
-
-1. **Team Lead / Math Modeler:** Matematik model, SVD yoyilmasi va Eckart-Young teoremasi isboti.
-2. **Backend Developer:** `svd_engine.py` da kanallar bo'yicha SVD hisoblash va rank-$k$ tiklash kodi.
-3. **Data Engineer:** Rasm piksellarini massivga o'tkazish, clipping ($[0, 255]$) va `.npz` arxivlash.
-4. **UI/UX Designer:** HandBrake uslubidagi veb (`web_app.py`) va desktop (`gui_app.py`) interfeysi.
-5. **QA & Documenter:** `test_compression.py` testlari, PSNR/MSE tahlili va to'liq Word hisoboti.
+* **Matematik formulasi:** $A = U \Sigma V^T \implies A_k = U_k \Sigma_k V_k^T$
+* **Tejamkorlik:** $m \times n$ ta son o'rniga $k(m + n + 1)$ ta son saqlanadi (82.5% xotira tejaladi).
+* **Sifat nazorati:** PSNR > 35 dB (inson ko'zi originaldan farqni ilg'amaydi).
+* **Ishga tushirish (Web):** `python web_app.py` -> [http://127.0.0.1:5000](http://127.0.0.1:5000)
+* **Desktop:** `ISHGA_TUSHIRISH.bat`
+* **Word hisoboti:** `PBL_1_Loyiha_SVD_Rasm_Siqish_Qollanma.docx`
 
 ---
 
-## 🚀 Ishga Tushirish Yo'riqnomasi
+## 🔍 2-Loyiha: Google PageRank Simulyatori
 
-### Talab qilinadigan kutubxonalar:
-```bash
-pip install numpy pillow matplotlib flask python-docx
-```
+Google qidiruv tizimining poydevori: veb-saytlar tarmog'idagi giperhavolalarni tahlil qilib, ularning nufuzini hisoblash.
 
-### 1-USUL: Web Dastur (Brauzer orqali — Tavsiya etiladi)
-```bash
-python web_app.py
-```
-Brauzerda oching: **http://127.0.0.1:5000**
-
-### 2-USUL: Desktop Interfeysi (Windows Tkinter)
-Windows'da `ISHGA_TUSHIRISH.bat` fayliga 2 marta bosing yoki terminalda:
-```bash
-python main.py
-```
-
-### 3-USUL: Benchmark Testlarini Ishga Tushirish
-```bash
-python test_compression.py
-```
+* **Matematik formulasi:** $G \cdot r = \lambda \cdot r$
+* **Perron-Frobenius teoremasi:** Dominant xos qiymat har doim $\lambda = 1.0$ bo'ladi va unga mos xos vektor $r$ — saytlarning PageRank ballini ifodalaydi.
+* **Damping factor:** $d = 0.85$ (85% havola bo'yicha yurish, 15% tasodifiy sakrash).
+* **Ishga tushirish (Web):** `python loyiha_2_pagerank/web_app_pagerank.py` -> [http://127.0.0.1:5001](http://127.0.0.1:5001)
+* **Desktop:** `loyiha_2_pagerank/ISHGA_TUSHIRISH_PAGERANK.bat`
+* **Word hisoboti:** `loyiha_2_pagerank/PBL_2_PageRank_Qollanma.docx`
 
 ---
 
-## 📁 Loyiha Strukturasi
+## 👥 Har bir loyihada 5 ta talabaning roli (PBL Standarti)
 
-```text
-├── svd_engine.py                         # SVD hisoblash va siqish matematik backend moduli
-├── web_app.py                            # Flask asosidagi zamonaviy Web interfeys
-├── gui_app.py                            # Tkinter + Matplotlib Desktop ilovasi
-├── main.py                               # Boshqaruv / kirish fayli
-├── test_compression.py                   # Avtomatik sinov va metrikalar jadvali
-├── ISHGA_TUSHIRISH.bat                   # Desktop ilovani bir bosishda ishga tushirish
-├── PBL_1_Loyiha_SVD_Rasm_Siqish_Qollanma.docx  # To'liq izohlangan rasmiy Word hujjati
-├── 2_1_ChA_va_DT(kunduzg)_uzb+.docx      # TIU fan sillabusi
-├── hill_cipher_guide2.pdf                # PBL yo'riqnoma
-└── test_outputs/                         # Sinov natijalari va siqilgan namunalar
-```
+1. **Talaba 1 (Team Lead / Math Modeler):** Formulalar, teoremalar va nazariy isbotlar.
+2. **Talaba 2 (Backend Developer):** `numpy` yordamida matritsaviy hisoblashlar va algoritmlar.
+3. **Talaba 3 (Data Engineer):** Ma'lumotlar bilan ishlash (rasmlar, tarmoq grafigi, arxivlash).
+4. **Talaba 4 (UI/UX Designer):** Interaktiv zamonaviy Web va Desktop grafik interfeyslari.
+5. **Talaba 5 (QA & Documenter):** Benchmark testlari va to'liq Word hisobotlari.
 
 ---
 *Tashkent International University (TIU) — 2026*
