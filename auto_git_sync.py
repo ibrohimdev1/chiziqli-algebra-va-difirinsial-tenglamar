@@ -9,6 +9,10 @@ import time
 import subprocess
 import datetime
 import os
+import sys
+
+def log(msg):
+    print(msg, flush=True)
 
 def run_cmd(cmd):
     try:
