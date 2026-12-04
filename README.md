@@ -2,7 +2,16 @@
 ## Chiziqli Algebra va Differensial Tenglamalar (MATH201)
 ### Mustaqil Ta'lim — Barcha 4 ta PBL Loyihalar To'plami (Project-Based Learning)
 
-Ushbu repository TIU axborot texnologiyalari yo'nalishlari talabalari uchun sillabusda belgilangan **barcha 4 ta mustaqil ish (PBL) loyihasini** o'z ichiga oladi. Har bir loyiha alohida modullarga ajratilgan bo'lib, o'zining Web ilovasi, Desktop ilovasi, test skripti va to'liq Word (`.docx`) qo'llanmasiga ega.
+Ushbu repository TIU axborot texnologiyalari yo'nalishlari talabalari uchun sillabusda belgilangan **barcha 4 ta mustaqil ta'lim (PBL) loyihasini** bitta zamonaviy yagona veb-platformada (**TIU MathLab**) jamlaydi.
+
+### 🚀 Barcha 4 ta loyihani bir marta ochish (Tavsiya etiladi!)
+```bash
+python platform_app.py
+```
+Yoki Windowsʼda **`ISHGA_TUSHIRISH_HAMMASI.bat`** fayliga 2 marta bosing va brauzerda oching:  
+👉 **http://127.0.0.1:5000**
+
+Bitta sahifada barcha 4 ta loyiha, Yorugʻ/Tungi rejim, real hayotiy boshqaruvlar va tayyor Word (`.docx`) qoʻllanmalarni yuklab olish tugmalari mavjud!
 
 ---
 

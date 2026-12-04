@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIU MathLab — Chiziqli Algebra va Differensial Tenglamalar (4 ta PBL Loyiha)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ==================== CHAP MENYU (SIDEBAR) ==================== -->
+<aside class="sidebar">
+    <div class="brand-box">
+        <div class="brand-mark">M</div>
+        <div>
+            <div class="brand-title">TIU MathLab</div>
+            <div class="brand-sub">MATH201 • 4 ta PBL Loyiha</div>
+        </div>
+    </div>
+
+    <div class="nav-list">
+        <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-meta">Bosh sahifa<small>Barcha 4 ta loyiha</small></span>
+        </button>
+
+        <div class="nav-section-label">Amaliy Loyihalar</div>
+
+        <button class="nav-item" data-view="svd" onclick="switchView('svd')">
+            <span class="nav-icon">🖼️</span>
+            <span class="nav-meta">1. Rasm Siqish<small>SVD Matritsalar</small></span>
+        </button>
+
+        <button class="nav-item" data-view="pagerank" onclick="switchView('pagerank')">
+            <span class="nav-icon">🔍</span>
+            <span class="nav-meta">2. Qidiruv Reytingi<small>Google PageRank</small></span>
+        </button>
+
+        <button class="nav-item" data-view="ml" onclick="switchView('ml')">
+            <span class="nav-icon">📈</span>
+            <span class="nav-meta">3. Trend & Bashorat<small>Least Squares ML</small></span>
+        </button>
+
+        <button class="nav-item" data-view="ode" onclick="switchView('ode')">
+            <span class="nav-icon">🦠</span>
+            <span class="nav-meta">4. Epidemiya & Oʻsish<small>SIR • Eyler & RK4</small></span>
+        </button>
+    </div>
+
+    <div class="sidebar-footer">
+        <button class="theme-btn" onclick="toggleTheme()">
+            <span id="themeLabel">🌙 Tungi rejim</span>
+            <span>Almashtirish</span>
+        </button>
+    </div>
+</aside>
+
+<!-- ==================== ASOSIY MAYDON ==================== -->
+<main class="main-shell">
+
+    <!-- ==================== 0. BOSH SAHIFA (4 TA LOYIHA) ==================== -->
+    <section id="view-dashboard" class="view-panel active">
+        <div class="hero-banner">
+            <div>
+                <div class="hero-tag">🎓 Tashkent International University • MATH201</div>
+                <h1>Chiziqli Algebra va Differensial Tenglamalar</h1>
+                <p>
+                    Fanning barcha <strong>4 ta mustaqil taʼlim (PBL) loyihasi</strong> bitta qulay dasturda jamlandi.
+                    Har bir boʻlimda real hayotiy misollar, interaktiv grafiklar, jonli hisob-kitoblar va tayyor Word hisobotlari mavjud.
+                </p>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat-pill"><strong>4</strong><span>Loyiha</span></div>
+                <div class="hero-stat-pill"><strong>90</strong><span>Soat (MT)</span></div>
+            </div>
+        </div>
+
+        <div class="projects-grid">
+            <!-- 1-Loyiha kartasi -->
+            <div class="project-card">
+                <div class="pc-top">
+                    <div class="pc-icon" style="background:var(--brand-soft); color:var(--brand);">🖼️</div>
+                    <span class="pc-badge" style="background:var(--brand-soft); color:var(--brand);">1-Loyiha • 20 soat</span>
+                </div>
+                <h2>Rasm Hajmini Qisqartirish (SVD)</h2>
+                <p>
+                    Istalgan fotosuratni yuklab, sifatini koʻz ilgʻamas darajada saqlagan holda hajmini keskin kamaytiring.
+                    Ekranda “Oldin / Keyin” chizigʻini surib natijani real taqqoslang va JPG/PNG/SVD formatda yuklab oling.
+                </p>
+                <div class="pc-formula">A ≈ Uₖ · Σₖ · Vₖᵀ <span>Matritsa yoyilmasi</span></div>
+                <div class="pc-actions">
+                    <button class="btn btn-primary" style="flex:1" onclick="switchView('svd')">🚀 Dasturni ochish</button>
+                    <a class="btn btn-secondary" href="/api/docs/1">📄 Word hisobot</a>
+                </div>
+            </div>
+
+            <!-- 2-Loyiha kartasi -->
+            <div class="project-card">
+                <div class="pc-top">
+                    <div class="pc-icon" style="background:var(--purple-soft); color:var(--purple);">🔍</div>
+                    <span class="pc-badge" style="background:var(--purple-soft); color:var(--purple);">2-Loyiha • 25 soat</span>
+                </div>
+                <h2>Qidiruv Tizimi Asosi (Google PageRank)</h2>
+                <p>
+                    Real mini qidiruv tizimi: soʻz yozib qidiring va saytlar nima uchun aynan shu tartibda chiqishini koʻring.
+                    Yangi sayt va havolalar (linklar) qoʻshing — reyting xos vektor orqali jonli oʻzgaradi!
+                </p>
+                <div class="pc-formula">G · r = λ · r  (λ = 1) <span>Xos son va xos vektor</span></div>
+                <div class="pc-actions">
+                    <button class="btn btn-primary" style="flex:1" onclick="switchView('pagerank')">🚀 Dasturni ochish</button>
+                    <a class="btn btn-secondary" href="/api/docs/2">📄 Word hisobot</a>
+                </div>
+            </div>
+
+            <!-- 3-Loyiha kartasi -->
+            <div class="project-card">
+                <div class="pc-top">
+                    <div class="pc-icon" style="background:var(--green-soft); color:var(--green);">📈</div>
+                    <span class="pc-badge" style="background:var(--green-soft); color:var(--green);">3-Loyiha • 25 soat</span>
+                </div>
+                <h2>Eng Kichik Kvadratlar (Machine Learning)</h2>
+                <p>
+                    Toshkent uy narxlari, IT dasturchi maoshi yoki oʻzingizning CSV jadvalingiz asosida trend chizigʻini chizing.
+                    Yangi qiymat kiritib, aniq xatolik oraligʻi (±RMSE) bilan real bashorat oling.
+                </p>
+                <div class="pc-formula">(Xᵀ · X) · β = Xᵀ · y <span>Normal tenglamalar</span></div>
+                <div class="pc-actions">
+                    <button class="btn btn-primary" style="flex:1" onclick="switchView('ml')">🚀 Dasturni ochish</button>
+                    <a class="btn btn-secondary" href="/api/docs/3">📄 Word hisobot</a>
+                </div>
+            </div>
+
+            <!-- 4-Loyiha kartasi -->
+            <div class="project-card">
+                <div class="pc-top">
+                    <div class="pc-icon" style="background:var(--red-soft); color:var(--red);">🦠</div>
+                    <span class="pc-badge" style="background:var(--red-soft); color:var(--red);">4-Loyiha • 20 soat</span>
+                </div>
+                <h2>Epidemiya (SIR) va Populyatsiya Simulyatsiyasi</h2>
+                <p>
+                    Kasallik tarqalishini, vaksinatsiya foizi va karantinning shifoxona yuklamasiga taʼsirini modellashtiring.
+                    Eyler va 4-tartibli Runge-Kutta (RK4) usullari aniqligini grafikda jonli taqqoslang.
+                </p>
+                <div class="pc-formula">dI/dt = βSI/N - γI <span>Eyler O(h) vs RK4 O(h⁴)</span></div>
+                <div class="pc-actions">
+                    <button class="btn btn-primary" style="flex:1" onclick="switchView('ode')">🚀 Dasturni ochish</button>
+                    <a class="btn btn-secondary" href="/api/docs/4">📄 Word hisobot</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1-LOYIHA: SVD RASM SIQISH ==================== -->
+    <section id="view-svd" class="view-panel">
+        <div class="page-header">
+            <div>
+                <h1>🖼️ 1-Loyiha: Rasm Hajmini Qisqartirish (SVD)</h1>
+                <p>Fotosurat piksellarini matritsa sifatida siqish va real fayl hajmini kamaytirish</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary btn-sm" onclick="svdLoadSample()">🏔️ Namuna rasm</button>
+                <a class="btn btn-secondary btn-sm" href="/api/docs/1">📄 Word qoʻllanma</a>
+            </div>
+        </div>
+
+        <div class="context-banner">
+            <span class="cb-icon">💡</span>
+            <div>
+                <strong>Oddiy tushuncha:</strong> Rasm — bu minglab rangli nuqtalar matritsasi. SVD eng muhim <strong>k</strong> ta asosiy shaklni saqlab, koʻz ilgʻamaydigan ortiqcha maʼlumotlarni olib tashlaydi. Rasm ustidagi <strong>oq chiziqni chap-oʻngga surib</strong> asl va siqilgan holatni solishtiring.
+            </div>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-card">
+                <div class="kpi-label">Asl xom hajm (Bitmap)</div>
+                <div class="kpi-value" id="svdKpiOrig">—</div>
+                <div class="kpi-sub" id="svdKpiRes">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Siqilgan natija (JPG)</div>
+                <div class="kpi-value" id="svdKpiReal" style="color:var(--brand)">—</div>
+                <div class="kpi-sub" id="svdKpiSvdKb">Sof SVD: —</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Matritsa tejamkorligi</div>
+                <div class="kpi-value" id="svdKpiSave" style="color:var(--green)">—</div>
+                <div class="kpi-sub" id="svdKpiEnergy">Saqlangan energiya: —</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Sifat darajasi (PSNR)</div>
+                <div class="kpi-value" id="svdKpiPsnr">—</div>
+                <div class="kpi-sub" id="svdKpiVerdict">—</div>
+            </div>
+        </div>
+
+        <div class="workspace-grid">
+            <div class="panel-stack">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">1. Rasmni tanlang</span></div>
+                    <input type="file" id="svdFileInput" accept="image/*" style="display:none" onchange="svdUpload(this.files[0])">
+                    <div class="drop-zone" id="svdDropZone" onclick="document.getElementById('svdFileInput').click()">
+                        <strong>📂 Oʻz rasmingizni yuklang yoki shu yerga tashlang</strong>
+                        <small id="svdFileLabel">PNG, JPG, WebP (hozir: tog_manzarasi_namuna.jpg)</small>
+                    </div>
+
+                    <div class="field-label">
+                        <span>Tafsilot darajasi (Rank k)</span>
+                        <span class="val-pill" id="svdKLabel">k = 35</span>
+                    </div>
+                    <input type="range" id="svdKSlider" min="1" max="200" value="35" oninput="svdOnSlide(this.value)">
+                    <div class="field-help">Chapga sursangiz fayl yengillashadi (sifat pasayadi), oʻngga sursangiz tiniqlashadi.</div>
+
+                    <div class="preset-pills">
+                        <button class="pill-btn" onclick="svdSetFrac(0.03)">3% Juda yengil</button>
+                        <button class="pill-btn" onclick="svdSetFrac(0.10)">10% Balans</button>
+                        <button class="pill-btn" onclick="svdSetFrac(0.25)">25% Tiniq</button>
+                        <button class="pill-btn" onclick="svdSetFrac(0.60)">60% Original</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">2. Natijani yuklab olish</span></div>
+                    <div class="card-hint">Siqilgan rasmni oddiy rasm yoki sof SVD matritsa arxivi sifatida saqlashingiz mumkin:</div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <a class="btn btn-primary btn-sm" href="/api/svd/download?format=jpg">💾 JPG yuklash</a>
+                        <a class="btn btn-secondary btn-sm" href="/api/svd/download?format=png">💾 PNG yuklash</a>
+                        <a class="btn btn-secondary btn-sm" href="/api/svd/download?format=webp">💾 WebP yuklash</a>
+                        <a class="btn btn-success btn-sm" href="/api/svd/download?format=npz">📦 SVD (.npz)</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">📊 Singulyar qiymatlar grafigi</span></div>
+                    <div class="card-hint">Birinchi k ta son rasmning asosiy energiyasini (95%+) ushlab turishini koʻrsatadi.</div>
+                    <div style="height:165px; background:var(--bg-canvas); border-radius:9px; overflow:hidden;">
+                        <canvas id="svdSpecCanvas" style="width:100%; height:100%;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Jonli taqqoslash oynasi</span>
+                    <div class="segmented" style="width:240px;">
+                        <button class="seg-btn active" id="svdModeSlider" onclick="svdSetView('slider')">↔️ Parda (Oldin/Keyin)</button>
+                        <button class="seg-btn" id="svdModeSbs" onclick="svdSetView('sbs')">◫ Yonma-yon</button>
+                    </div>
+                </div>
+
+                <!-- Squoosh-style Before/After Slider -->
+                <div class="compare-stage" id="svdCompareStage">
+                    <span class="compare-tag left">ASL RASM</span>
+                    <span class="compare-tag right" id="svdRightTag">SIQILGAN (k=35)</span>
+                    <div class="compare-inner" id="svdCompareInner">
+                        <img id="svdImgComp" src="" alt="Siqilgan rasm">
+                        <div class="compare-overlay" id="svdOverlay">
+                            <img id="svdImgOrig" src="" alt="Asl rasm">
+                        </div>
+                        <div class="compare-divider" id="svdDivider">
+                            <div class="compare-handle">⇆</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side-by-side mode -->
+                <div class="side-by-side-stage" id="svdSbsStage">
+                    <div class="sbs-box">
+                        <div class="sbs-cap">Asl tasvir (Original)</div>
+                        <img id="svdSbsOrig" src="" alt="Asl">
+                    </div>
+                    <div class="sbs-box">
+                        <div class="sbs-cap" id="svdSbsCap">Siqilgan tasvir</div>
+                        <img id="svdSbsComp" src="" alt="Siqilgan">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2-LOYIHA: PAGERANK QIDIRUV TIZIMI ==================== -->
+    <section id="view-pagerank" class="view-panel">
+        <div class="page-header">
+            <div>
+                <h1>🔍 2-Loyiha: Qidiruv Tizimi Reytingi (Google PageRank)</h1>
+                <p>Xos sonlar (λ = 1) va xos vektorlar yordamida saytlarning internetdagi nufuzini hisoblash</p>
+            </div>
+            <div class="header-actions">
+                <a class="btn btn-secondary btn-sm" href="/api/docs/2">📄 Word qoʻllanma</a>
+            </div>
+        </div>
+
+        <div class="context-banner">
+            <span class="cb-icon">💡</span>
+            <div>
+                <strong>Oddiy tushuncha:</strong> Internetda bir sayt boshqa saytga havola (link) bersa — bu unga berilgan <strong>ovoz</strong>dir. Nufuzli saytlar (masalan Google, Wikipedia) kimga havola bersa, oʻsha saytning doirasi kattalashib, qidiruvda yuqoriga chiqadi!
+            </div>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-card">
+                <div class="kpi-label">1-oʻrindagi eng nufuzli sayt</div>
+                <div class="kpi-value" id="prKpiTop" style="font-size:16px; color:var(--brand)">—</div>
+                <div class="kpi-sub" id="prKpiTopPct">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Dominant xos son (λ)</div>
+                <div class="kpi-value" id="prKpiEig" style="color:var(--green)">1.0000</div>
+                <div class="kpi-sub">Perron-Frobenius teoremasi</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Yaqinlashish qadami</div>
+                <div class="kpi-value" id="prKpiIter">—</div>
+                <div class="kpi-sub">Power Iteration usuli</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Tarmoq hajmi</div>
+                <div class="kpi-value" id="prKpiSize">—</div>
+                <div class="kpi-sub">Saytlar va havolalar</div>
+            </div>
+        </div>
+
+        <div class="workspace-grid">
+            <div class="panel-stack">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🔎 Mini Qidiruv Tizimi</span></div>
+                    <div class="search-box-wrap">
+                        <input type="text" id="prSearchInput" placeholder="Masalan: universitet, dasturlash, video..." oninput="prRenderSearch()">
+                        <button class="btn btn-secondary btn-sm" onclick="document.getElementById('prSearchInput').value=''; prRenderSearch();">Tozalash</button>
+                    </div>
+                    <div class="search-results-list" id="prSearchResults"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">⚙️ Tarmoqni boshqarish</span></div>
+                    <label class="field-label"><span>Tayyor tarmoq modeli</span></label>
+                    <select id="prPresetSelect" onchange="prLoadPreset(this.value)" style="margin-bottom:12px;">
+                        <option value="uz_web">🌐 Oʻzbekiston & Jahon IT Tarmogʻi (8 sayt)</option>
+                        <option value="science">📚 Ilmiy maqolalar iqtibosi (6 maqola)</option>
+                        <option value="spider_trap">🕸️ Spam Tuzoq / Spider Trap (5 sayt)</option>
+                    </select>
+
+                    <div class="field-label">
+                        <span>Havolaga ergashish (Damping d)</span>
+                        <span class="val-pill" id="prDampVal">0.85</span>
+                    </div>
+                    <input type="range" id="prDampSlider" min="0.50" max="0.99" step="0.01" value="0.85" oninput="prChangeDamp(this.value)">
+                    <div class="field-help">0.85 — Google standarti (85% havola boʻylab yuradi, 15% boshqa saytga oʻtadi).</div>
+
+                    <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:6px;">
+                        <div class="field-label"><span>Yangi havola (Link) qoʻshish</span></div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+                            <select id="prLinkFrom"></select>
+                            <select id="prLinkTo"></select>
+                        </div>
+                        <button class="btn btn-primary btn-sm" style="width:100%" onclick="prAddLink()">🔗 Havola ulash va qayta hisoblash</button>
+                    </div>
+
+                    <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:12px;">
+                        <div class="field-label"><span>Yangi sayt qoʻshish</span></div>
+                        <div style="display:flex; gap:6px;">
+                            <input type="text" id="prNewSiteName" placeholder="Masalan: Daryo.uz">
+                            <button class="btn btn-success btn-sm" onclick="prAddNode()">➕</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">🕸️ Interaktiv Veb-Tarmoq Grafigi</span>
+                    <span style="font-size:11.5px; color:var(--text-muted)">💡 Doiralarni sichqoncha bilan surish mumkin!</span>
+                </div>
+                <div class="canvas-stage" style="height:460px;">
+                    <canvas id="prCanvas"></canvas>
+                </div>
+
+                <details class="math-drawer">
+                    <summary>📐 Chiziqli algebra matritsalarini koʻrish (M va Google matritsasi G)</summary>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-top:6px;">Stoxastik oʻtish matritsasi <strong>M</strong> (har ustun yigʻindisi = 1):</p>
+                    <pre id="prMatM"></pre>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-top:8px;">Google matritsasi <strong>G = d·M + ((1-d)/N)·E</strong>:</p>
+                    <pre id="prMatG"></pre>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3-LOYIHA: LEAST SQUARES ML ==================== -->
+    <section id="view-ml" class="view-panel">
+        <div class="page-header">
+            <div>
+                <h1>📈 3-Loyiha: Trend Chizigʻi va Bashorat (Least Squares ML)</h1>
+                <p>Real maʼlumotlar asosida Eng kichik kvadratlar usuli bilan qiymatlarni oldindan bashorat qilish</p>
+            </div>
+            <div class="header-actions">
+                <input type="file" id="mlCsvInput" accept=".csv" style="display:none" onchange="mlUploadCsv(this.files[0])">
+                <button class="btn btn-secondary btn-sm" onclick="document.getElementById('mlCsvInput').click()">📂 Oʻz CSV faylingizni yuklang</button>
+                <a class="btn btn-secondary btn-sm" href="/api/docs/3">📄 Word qoʻllanma</a>
+            </div>
+        </div>
+
+        <div class="context-banner">
+            <span class="cb-icon">💡</span>
+            <div>
+                <strong>Oddiy tushuncha:</strong> Mavjud tajribalar (koʻk nuqtalar) orasidan eng aniq oʻrtacha qonuniyat (yashil chiziq) topiladi. Shaffof yashil zona — real hayotdagi <strong>±RMSE xatolik oraligʻi</strong>. Grafik ichiga bossangiz, yangi nuqta qoʻshilib trend darhol moslashadi!
+            </div>
+        </div>
+
+        <div class="kpi-strip">
+            <div class="kpi-card">
+                <div class="kpi-label">Model aniqligi (R²)</div>
+                <div class="kpi-value" id="mlKpiR2" style="color:var(--green)">—</div>
+                <div class="kpi-sub" id="mlKpiQual">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Oʻrtacha xatolik (±RMSE)</div>
+                <div class="kpi-value" id="mlKpiRmse" style="color:var(--brand)">—</div>
+                <div class="kpi-sub" id="mlKpiMae">MAE: —</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Korrelyatsiya (r)</div>
+                <div class="kpi-value" id="mlKpiCorr">—</div>
+                <div class="kpi-sub">Bogʻliqlik kuchi (-1..+1)</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Topilgan formula</div>
+                <div class="kpi-value" id="mlKpiEq" style="font-size:13.5px; color:var(--purple); word-break:break-word;">—</div>
+                <div class="kpi-sub" id="mlKpiN">—</div>
+            </div>
+        </div>
+
+        <div class="workspace-grid">
+            <div class="panel-stack">
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🔮 Real Bashorat Kalkulyatori</span></div>
+                    <label class="field-label"><span id="mlPredLabel">Qiymat kiriting:</span></label>
+                    <div style="display:flex; gap:8px;">
+                        <input type="number" id="mlPredInput" step="any" value="80" oninput="mlPredict()">
+                        <button class="btn btn-success btn-sm" onclick="mlPredict()">Hisoblash</button>
+                    </div>
+                    <div class="predict-callout">
+                        <strong id="mlPredMain">—</strong>
+                        <small id="mlPredRange">Real kutilayotgan oraliq: —</small>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><span class="card-title">🗂️ Real Maʼlumotlar Bazasi</span></div>
+                    <select id="mlPresetSelect" onchange="mlLoadPreset(this.value)" style="margin-bottom:12px;">
+                        <option value="housing">🏠 Toshkent kvartira narxlari (m² → ming $)</option>
+                        <option value="salary">💻 IT dasturchilar maoshi (Tajriba → $)</option>
+                        <option value="study">🎓 Talaba imtihon bali (Soat → Ball)</option>
+                        <option value="braking">🚗 Tormozlanish masofasi (Kvadratik qonun)</option>
+                    </select>
+
+                    <label class="field-label"><span>Model shakli (Polinom darajasi)</span></label>
+                    <div class="segmented" style="margin-bottom:10px;">
+                        <button class="seg-btn active" id="mlDeg1" onclick="mlSetDegree(1)">Chiziqli (1)</button>
+                        <button class="seg-btn" id="mlDeg2" onclick="mlSetDegree(2)">Kvadrat (2)</button>
+                        <button class="seg-btn" id="mlDeg3" onclick="mlSetDegree(3)">Kubik (3)</button>
+                    </div>
+
+                    <label style="font-size:12.5px; display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--text-secondary);">
+                        <input type="checkbox" id="mlChkRes" checked onchange="mlDraw()">
+                        Har bir nuqtaning xatolik chizigʻini (Residual) koʻrsatish
+                    </label>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">📋 Jadval (Nuqtalarni tahrirlash)</span>
+                        <button class="btn btn-secondary btn-sm" onclick="mlLoadPreset(document.getElementById('mlPresetSelect').value)">🔄 Qayta</button>
+                    </div>
+                    <div class="data-table-wrap">
+                        <table>
+                            <thead><tr><th>#</th><th id="mlThX">X</th><th id="mlThY">Y</th><th></th></tr></thead>
+                            <tbody id="mlTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title" id="mlChartTitle">Trend grafigi</span>
+                    <span style="font-size:11.5px; color:var(--text-muted)">💡 Grafik ichiga bosing — yangi nuqta qoʻshiladi</span>
+                </div>
+                <div class="legend-bar">
+                    <span class="leg-dot"><i style="background:#3b82f6"></i>Haqiqiy nuqtalar</span>
+                    <span class="leg-dot"><i style="background:#10b981"></i>Trend chizigʻi + ±RMSE zona</span>
+                    <span class="leg-dot"><i style="background:#f59e0b"></i>Sizning bashoratingiz</span>
+                    <span class="leg-dash"><i style="border-color:#f43f5e"></i>Xatolik (Residual)</span>
+                </div>
+                <div class="canvas-stage" style="height:430px;">
+                    <canvas id="mlCanvas" style="cursor:crosshair;"></canvas>
+                </div>
+
+                <details class="math-drawer">
+                    <summary>📐 Normal Tenglama matritsalarini koʻrish: (Xᵀ·X)·β = Xᵀ·y</summary>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-top:6px;">Gram matritsasi (Xᵀ·X):</p>
+                    <pre id="mlMatXtX"></pre>
+                    <p style="font-size:12px; color:var(--text-secondary); margin-top:6px;">Oʻng tomon vektori (Xᵀ·y) va Yechim vektori β:</p>
+                    <pre id="mlMatBeta"></pre>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4-LOYIHA: SIR EPIDEMIYA & LOGISTIK ODE ==================== -->
+    <section id="view-ode" class="view-panel">
+        <div class="page-header">
+            <div>
+                <h1>🦠 4-Loyiha: Epidemiya (SIR) va Populyatsiya Simulyatsiyasi</h1>
+                <p>Differensial tenglamalarni Eyler va 4-tartibli Runge-Kutta (RK4) usullari bilan yechish</p>
+            </div>
+            <div class="header-actions">
+                <div class="segmented" style="width:310px;">
+                    <button class="seg-btn active" id="odeTabSir" onclick="odeSwitch('sir')">🦠 SIR Epidemiya</button>
+                    <button class="seg-btn" id="odeTabLog" onclick="odeSwitch('logistic')">🌱 Logistik Populyatsiya</button>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="/api/docs/4">📄 Word qoʻllanma</a>
+            </div>
+        </div>
+
+        <div class="context-banner">
+            <span class="cb-icon">💡</span>
+            <div id="odeContextText">
+                <strong>Real vaziyat:</strong> 10,000 aholilik shaharda virus tarqalishini boshqaring. <strong>Vaksinatsiya (%)</strong> yoki <strong>karantin</strong>ni oʻzgartirib, kasallar pikini qizil <strong>shifoxona oʻrinlari limiti</strong>dan pastda ushlab qolishga harakat qiling!
+            </div>
+        </div>
+
+        <div class="kpi-strip" id="odeKpiStrip"></div>
+
+        <div class="workspace-grid">
+            <div class="panel-stack">
+                <!-- SIR boshqaruv -->
+                <div class="card" id="odePanelSir">
+                    <div class="card-header"><span class="card-title">🎛️ Epidemiya Ssenariysi</span></div>
+                    <div class="preset-pills" style="grid-template-columns:repeat(2,1fr); margin-bottom:14px;">
+                        <button class="pill-btn" onclick="odeSirPreset(0.35,0.10,0)">🔥 Karantinsiz COVID</button>
+                        <button class="pill-btn" onclick="odeSirPreset(0.22,0.14,0)">🤧 Mavsumiy gripp</button>
+                        <button class="pill-btn" onclick="odeSirPreset(0.35,0.10,55)">💉 55% Vaksinatsiya</button>
+                        <button class="pill-btn" onclick="odeSirPreset(0.12,0.16,10)">😷 Qattiq karantin</button>
+                    </div>
+
+                    <div class="field-label"><span>Yuqtirish tezligi (β)</span><span class="val-pill" id="odeValBeta">0.35</span></div>
+                    <input type="range" id="odeBeta" min="0.05" max="0.90" step="0.01" value="0.35" oninput="odeRunSir()">
+                    <div class="field-help">1 kunda kasal odam oʻrtacha qancha odam bilan xavfli aloqa qiladi.</div>
+
+                    <div class="field-label"><span>Tuzalish tezligi (γ)</span><span class="val-pill" id="odeValGamma">0.10</span></div>
+                    <input type="range" id="odeGamma" min="0.03" max="0.40" step="0.01" value="0.10" oninput="odeRunSir()">
+                    <div class="field-help">0.10 = oʻrtacha 10 kunda tuzaladi (1/γ kun).</div>
+
+                    <div class="field-label"><span>💉 Vaksinatsiya qilingan aholi (%)</span><span class="val-pill" id="odeValVacc">0%</span></div>
+                    <input type="range" id="odeVacc" min="0" max="85" step="5" value="0" oninput="odeRunSir()">
+                    <div class="field-help">Boshlangʻich immunitetga ega aholi ulushi (R₀_init).</div>
+
+                    <div class="field-label"><span>🏥 Shifoxona oʻrinlari limiti (%)</span><span class="val-pill" id="odeValCap">20%</span></div>
+                    <input type="range" id="odeCap" min="5" max="50" step="5" value="20" oninput="odeRunSir()">
+
+                    <div class="field-label" style="margin-top:8px;"><span>Hisoblash qadami (h — kun)</span><span class="val-pill" id="odeValH">2.0 kun</span></div>
+                    <input type="range" id="odeH" min="0.2" max="5.0" step="0.2" value="2.0" oninput="odeRunSir()">
+                    <div class="field-help">Qadam kattalashganda Eyler usuli qanday xato qilishini kuzating!</div>
+
+                    <label style="font-size:12.5px; display:flex; align-items:center; gap:7px; cursor:pointer; color:var(--text-secondary);">
+                        <input type="checkbox" id="odeChkEuler" checked onchange="odeDraw()">
+                        Eyler (punktir) va RK4 (tiniq) usullarini taqqoslash
+                    </label>
+                </div>
+
+                <!-- Logistik boshqaruv -->
+                <div class="card" id="odePanelLog" style="display:none;">
+                    <div class="card-header"><span class="card-title">🌱 Logistik Oʻsish Ssenariysi</span></div>
+                    <div class="preset-pills" style="grid-template-columns:repeat(3,1fr); margin-bottom:14px;">
+                        <button class="pill-btn" onclick="odeLogPreset(50,0.25,1000)">🦠 Bakteriya</button>
+                        <button class="pill-btn" onclick="odeLogPreset(120,0.18,2500)">🐟 Baliq hovuzi</button>
+                        <button class="pill-btn" onclick="odeLogPreset(80,0.38,5000)">📱 Startap bozori</button>
+                    </div>
+
+                    <div class="field-label"><span>Oʻsish surʼati (r)</span><span class="val-pill" id="odeValR">0.25</span></div>
+                    <input type="range" id="odeR" min="0.05" max="0.70" step="0.01" value="0.25" oninput="odeRunLog()">
+
+                    <div class="field-label" style="margin-top:8px;"><span>Muhit sigʻimi (K — maksimum)</span><span class="val-pill" id="odeValK">1000</span></div>
+                    <input type="range" id="odeK" min="300" max="5000" step="100" value="1000" oninput="odeRunLog()">
+
+                    <div class="field-label" style="margin-top:8px;"><span>Boshlangʻich miqdor (P₀)</span><span class="val-pill" id="odeValP0">50</span></div>
+                    <input type="range" id="odeP0" min="10" max="500" step="10" value="50" oninput="odeRunLog()">
+
+                    <div class="field-label" style="margin-top:8px;"><span>Vaqt qadami (h)</span><span class="val-pill" id="odeValHL">2.0</span></div>
+                    <input type="range" id="odeHL" min="0.2" max="4.5" step="0.1" value="2.0" oninput="odeRunLog()">
+                    <div class="field-help">Aniq analitik yechimga nisbatan RK4 ning Eylerdan ustunligini koʻring.</div>
+                </div>
+
+                <div class="card" id="odeVerdictCard">
+                    <div class="card-header"><span class="card-title">🏥 Holat Xulosasi</span></div>
+                    <div id="odeVerdictBody" style="font-size:13px; line-height:1.55; color:var(--text-secondary);"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title" id="odeChartTitle">SIR Epidemiya Dinamikasi</span>
+                    <span style="font-size:11.5px; color:var(--text-muted)">💡 Sichqonchani grafik ustiga olib boring — kunlik raqamlar chiqadi</span>
+                </div>
+                <div class="legend-bar" id="odeLegend"></div>
+                <div class="canvas-stage" style="height:450px;">
+                    <canvas id="odeCanvas"></canvas>
+                    <div class="chart-tooltip" id="odeTooltip"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
